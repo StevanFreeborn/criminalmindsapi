@@ -8,7 +8,12 @@ describe('LoadingError', () => {
   it('renders the message and retries when clicked', async () => {
     const handleClick = vi.fn();
 
-    render(<LoadingError message="Failed to load characters." handleClick={handleClick} />);
+    render(
+      <LoadingError
+        message='Failed to load characters.'
+        handleClick={handleClick}
+      />,
+    );
 
     expect(screen.getByText('Failed to load characters.')).toBeInTheDocument();
 

@@ -10,29 +10,47 @@ import type { Character } from '../types';
 
 const failureMessage = 'Failed to load characters.';
 
+type LoadResult = {
+  characters: Character[];
+  errorMessage: string | null;
+};
+
+async function fetchCharacters(): Promise<LoadResult> {
+  try {
+    return {
+      characters: await getCharacters(),
+      errorMessage: null,
+    };
+  } catch {
+    return {
+      characters: [],
+      errorMessage: failureMessage,
+    };
+  }
+}
+
 export default function Home() {
   const [characters, setCharacters] = useState<Character[]>([]);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  const loadCharacters = async () => {
-    try {
-      const result = await getCharacters();
-
-      setCharacters(result);
-      setErrorMessage(null);
-    } catch {
-      setErrorMessage(failureMessage);
-    }
-  };
-
   useEffect(() => {
-    void loadCharacters();
+    void (async () => {
+      const result = await fetchCharacters();
+
+      setCharacters(result.characters);
+      setErrorMessage(result.errorMessage);
+    })();
   }, []);
 
-  const handleTryAgain = async () => {
-    setErrorMessage(null);
+  const handleTryAgain = () => {
+    void (async () => {
+      setErrorMessage(null);
 
-    await loadCharacters();
+      const result = await fetchCharacters();
+
+      setCharacters(result.characters);
+      setErrorMessage(result.errorMessage);
+    })();
   };
 
   return (
@@ -41,12 +59,18 @@ export default function Home() {
 
       {characters.length > 0 ? (
         <CardHolder>
-          {characters.map((character) => (
-            <CharacterCard character={character} key={character.id} />
+          {characters.map(character => (
+            <CharacterCard
+              character={character}
+              key={character.id}
+            />
           ))}
         </CardHolder>
       ) : errorMessage ? (
-        <LoadingError message={errorMessage} handleClick={handleTryAgain} />
+        <LoadingError
+          message={errorMessage}
+          handleClick={handleTryAgain}
+        />
       ) : (
         <Loading />
       )}
