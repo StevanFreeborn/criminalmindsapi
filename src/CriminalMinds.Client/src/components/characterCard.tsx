@@ -10,20 +10,37 @@ export default function CharacterCard({ character }: CharacterCardProps) {
   const image = character.image
     ? new URL(character.image, window.location.origin).pathname
     : '/favicon.svg';
+  const hasModernImageFormats = image.endsWith('.png');
+  const avifImage = hasModernImageFormats ? image.replace(/\.png$/, '.avif') : image;
+  const webpImage = hasModernImageFormats ? image.replace(/\.png$/, '.webp') : image;
 
   return (
     <Card
       style={{ width: '100%', maxWidth: '22rem' }}
       className='p-1 m-3'
     >
-      <Card.Img
-        variant='top'
-        src={image}
-        className='character-card-image'
-        loading='lazy'
-        decoding='async'
-        alt={character.fullName}
-      />
+      <picture className='character-card-picture'>
+        {hasModernImageFormats ? (
+          <>
+            <source
+              srcSet={avifImage}
+              type='image/avif'
+            />
+            <source
+              srcSet={webpImage}
+              type='image/webp'
+            />
+          </>
+        ) : null}
+
+        <img
+          src={image}
+          className='card-img-top character-card-image'
+          loading='lazy'
+          decoding='async'
+          alt={character.fullName}
+        />
+      </picture>
 
       <Card.Body>
         <Card.Title>{character.fullName}</Card.Title>
