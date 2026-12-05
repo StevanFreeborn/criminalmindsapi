@@ -168,16 +168,22 @@ the HTTP-to-HTTPS redirect.
 The deploy workflow publishes the image to Docker Hub and restarts the container over SSH. Configure
 these repository secrets:
 
-| Secret               | Purpose                                |
-| -------------------- | -------------------------------------- |
+| Secret | Purpose |
+| --- | --- |
 | `DOCKERHUB_USERNAME` | Docker Hub account and image namespace |
-| `DOCKERHUB_TOKEN`    | Docker Hub access token                |
-| `SSH_HOST`           | VPS host name or IP address            |
-| `SSH_USERNAME`       | SSH user                               |
-| `SSH_PRIVATE_KEY`    | SSH private key                        |
-| `SSH_PORT`           | Optional SSH port, defaults to 22      |
+| `DOCKERHUB_TOKEN` | Docker Hub access token |
+| `TS_OAUTH_CLIENT_ID` | Tailscale OAuth client ID |
+| `TS_OAUTH_SECRET` | Tailscale OAuth client secret |
+| `TS_TAGS` | Optional Tailscale tag, defaults to `tag:ci` |
+| `SSH_HOST` | VPS Tailscale hostname, MagicDNS name, or IP address |
+| `SSH_USERNAME` | SSH user |
+| `SSH_PRIVATE_KEY` | SSH private key |
+| `SSH_PORT` | Optional SSH port, defaults to 22 |
 
-The container is named `criminalmindsapi.stevanfreeborn.com` and published on `127.0.0.1:5180`.
+The deploy workflow joins the tailnet with the Tailscale OAuth client before connecting over SSH.
+The OAuth client must be allowed to advertise the configured tag (default `tag:ci`), and the VPS must
+be reachable on the tailnet. The container is named `criminalmindsapi.stevanfreeborn.com` and published
+on `127.0.0.1:5180`.
 
 ## License
 
