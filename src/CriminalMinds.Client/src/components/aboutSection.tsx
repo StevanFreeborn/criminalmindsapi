@@ -2,9 +2,9 @@ import { Col, Row } from 'react-bootstrap';
 
 import type { AboutSectionContent } from '../types';
 
-interface AboutSectionProps {
+type AboutSectionProps = {
   section: AboutSectionContent;
-}
+};
 
 export default function AboutSection({ section }: AboutSectionProps) {
   return (

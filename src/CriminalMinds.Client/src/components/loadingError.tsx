@@ -1,9 +1,9 @@
 import { Button, Col, Container, Row } from 'react-bootstrap';
 
-interface LoadingErrorProps {
+type LoadingErrorProps = {
   message: string;
   handleClick: () => void;
-}
+};
 
 export default function LoadingError({ message, handleClick }: LoadingErrorProps) {
   return (
