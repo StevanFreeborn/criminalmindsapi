@@ -16,6 +16,18 @@ describe('CharacterCard', () => {
     expect(image).toHaveClass('character-card-image');
     expect(image).toHaveAttribute('loading', 'lazy');
     expect(image).toHaveAttribute('decoding', 'async');
+
+    const picture = image.closest('picture');
+
+    expect(picture).not.toBeNull();
+    expect(picture?.querySelector('source[type="image/avif"]')).toHaveAttribute(
+      'srcset',
+      '/characters/jason-gideon.avif',
+    );
+    expect(picture?.querySelector('source[type="image/webp"]')).toHaveAttribute(
+      'srcset',
+      '/characters/jason-gideon.webp',
+    );
     expect(screen.getByText('Extreme Aggressor')).toBeInTheDocument();
     expect(screen.getByText('In Name and Blood')).toBeInTheDocument();
   });
@@ -23,9 +35,9 @@ describe('CharacterCard', () => {
   it('falls back to the site icon when no image is available', () => {
     render(<CharacterCard character={createCharacter({ image: null })} />);
 
-    expect(screen.getByRole('img', { name: 'Jason Gideon' })).toHaveAttribute(
-      'src',
-      '/favicon.svg',
-    );
+    const image = screen.getByRole('img', { name: 'Jason Gideon' });
+
+    expect(image).toHaveAttribute('src', '/favicon.svg');
+    expect(image.closest('picture')?.querySelectorAll('source')).toHaveLength(0);
   });
 });
