@@ -1,0 +1,87 @@
+name: CI
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+permissions:
+  contents: read
+jobs:
+  backend:
+    name: Backend build and tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+      - name: Restore dependencies
+        run: dotnet restore CriminalMinds.slnx
+      - name: Build solution
+        run: dotnet build CriminalMinds.slnx -c Release --no-restore
+      - name: Run backend tests
+        run: dotnet test tests/CriminalMinds.Api.Tests/CriminalMinds.Api.Tests.csproj -c Release --no-build
+  frontend:
+    name: Frontend build, tests, and coverage
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: src/CriminalMinds.Client
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/CriminalMinds.Client/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Run tests with coverage
+        run: npm run test:coverage
+      - name: Build client
+        run: npm run build
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v7
+        with:
+          name: frontend-coverage
+          path: src/CriminalMinds.Client/coverage/
+          retention-days: 14
+  e2e:
+    name: End-to-end tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/CriminalMinds.Client/package-lock.json
+      - name: Install and build client
+        working-directory: src/CriminalMinds.Client
+        run: |
+          npm ci
+          npm run build
+      - name: Restore and build
+        run: |
+          dotnet restore CriminalMinds.slnx
+          dotnet build tests/CriminalMinds.E2E.Tests/CriminalMinds.E2E.Tests.csproj -c Release --no-restore
+      - name: Install Playwright Chromium
+        run: pwsh tests/CriminalMinds.E2E.Tests/bin/Release/net11.0/playwright.ps1 install --with-deps chromium
+      - name: Run end-to-end tests
+        run: dotnet test tests/CriminalMinds.E2E.Tests/CriminalMinds.E2E.Tests.csproj -c Release --no-build
