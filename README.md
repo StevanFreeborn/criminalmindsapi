@@ -97,23 +97,29 @@ pwsh tests/CriminalMinds.E2E.Tests/bin/Debug/net11.0/playwright.ps1 install chro
 
 ## Formatting and linting
 
-C# is formatted with `dotnet format`. The client is linted with ESLint and formatted with Prettier.
-The `Format` and `FormatCheck` MSBuild targets run both together:
+`dotnet format` formats C# and the client. The API project runs ESLint and Prettier during the
+design-time build that `dotnet format` uses, so one command updates both:
 
 ```bash
-# Format the solution and the client
-dotnet msbuild build/format.proj -t:Format
-
-# Verify both without changing files (used by CI)
-dotnet msbuild build/format.proj -t:FormatCheck
+dotnet format CriminalMinds.slnx
 ```
 
-Both targets expect the .NET solution to be restored and the client dependencies to be installed:
+This expects the .NET solution to be restored and the client dependencies to be installed:
 
 ```bash
 dotnet restore CriminalMinds.slnx
 cd src/CriminalMinds.Client && npm ci
 ```
+
+CI runs the same command and then fails if the working tree changes:
+
+```bash
+dotnet format CriminalMinds.slnx
+git diff --exit-code
+```
+
+> `dotnet format --verify-no-changes` only applies to the C# formatter. The client formatter still
+> runs in write mode, so CI uses `git diff --exit-code` to detect any changes.
 
 The client scripts are also available directly:
 
