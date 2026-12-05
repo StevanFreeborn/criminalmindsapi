@@ -11,7 +11,7 @@ permissions:
   contents: read
 env:
   IMAGE_NAME: criminalmindsapi
-  CONTAINER_NAME: criminalmindsapi
+  CONTAINER_NAME: criminalmindsapi.stevanfreeborn.com
   HOST_PORT: 5180
 jobs:
   build-and-deploy:

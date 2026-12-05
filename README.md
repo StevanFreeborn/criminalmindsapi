@@ -159,9 +159,11 @@ volume is required.
 
 ## Deployment
 
-`deploy/nginx/criminalmindsapi.conf` is a sample nginx virtual host. It terminates TLS and proxies to
+`deploy/nginx/criminalmindsapi.stevanfreeborn.com` is a minimal nginx virtual host that proxies to
 the container bound on `127.0.0.1:5180`, forwarding the original host, client IP, and scheme so the
-rate limiter sees the real client address.
+rate limiter sees the real client address. Its header comments describe how to install and enable it.
+Once DNS points at the VPS, `sudo certbot --nginx -d criminalmindsapi.stevanfreeborn.com` adds TLS and
+the HTTP-to-HTTPS redirect.
 
 The deploy workflow publishes the image to Docker Hub and restarts the container over SSH. Configure
 these repository secrets:
@@ -175,8 +177,7 @@ these repository secrets:
 | `SSH_PRIVATE_KEY`    | SSH private key                        |
 | `SSH_PORT`           | Optional SSH port, defaults to 22      |
 
-The container is named `criminalmindsapi` and published on `127.0.0.1:5180`. Point nginx at that
-address and issue a certificate with your preferred ACME client (for example, Certbot).
+The container is named `criminalmindsapi.stevanfreeborn.com` and published on `127.0.0.1:5180`.
 
 ## License
 
