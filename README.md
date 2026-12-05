@@ -95,6 +95,36 @@ To run Playwright locally the first time:
 pwsh tests/CriminalMinds.E2E.Tests/bin/Debug/net11.0/playwright.ps1 install chromium
 ```
 
+## Formatting and linting
+
+C# is formatted with `dotnet format`. The client is linted with ESLint and formatted with Prettier.
+The `Format` and `FormatCheck` MSBuild targets run both together:
+
+```bash
+# Format the solution and the client
+dotnet msbuild build/format.proj -t:Format
+
+# Verify both without changing files (used by CI)
+dotnet msbuild build/format.proj -t:FormatCheck
+```
+
+Both targets expect the .NET solution to be restored and the client dependencies to be installed:
+
+```bash
+dotnet restore CriminalMinds.slnx
+cd src/CriminalMinds.Client && npm ci
+```
+
+The client scripts are also available directly:
+
+```bash
+cd src/CriminalMinds.Client
+npm run lint
+npm run lint:fix
+npm run format
+npm run format:check
+```
+
 ## Container
 
 The image is produced by the .NET SDK using the chiseled ASP.NET runtime image and runs as the

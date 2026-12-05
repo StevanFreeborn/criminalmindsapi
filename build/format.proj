@@ -1,0 +1,20 @@
+<Project>
+
+  <PropertyGroup>
+    <RepositoryRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..'))</RepositoryRoot>
+    <ClientDirectory>$([System.IO.Path]::GetFullPath('$(RepositoryRoot)/src/CriminalMinds.Client'))</ClientDirectory>
+  </PropertyGroup>
+
+  <Target Name="Format">
+    <Exec Command="dotnet format CriminalMinds.slnx --no-restore" WorkingDirectory="$(RepositoryRoot)" />
+    <Exec Command="npm run lint:fix" WorkingDirectory="$(ClientDirectory)" />
+    <Exec Command="npm run format" WorkingDirectory="$(ClientDirectory)" />
+  </Target>
+
+  <Target Name="FormatCheck">
+    <Exec Command="dotnet format CriminalMinds.slnx --verify-no-changes --no-restore" WorkingDirectory="$(RepositoryRoot)" />
+    <Exec Command="npm run lint" WorkingDirectory="$(ClientDirectory)" />
+    <Exec Command="npm run format:check" WorkingDirectory="$(ClientDirectory)" />
+  </Target>
+
+</Project>
