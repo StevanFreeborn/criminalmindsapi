@@ -9,6 +9,29 @@ on:
 permissions:
   contents: read
 jobs:
+  format:
+    name: Formatting and linting
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: src/CriminalMinds.Client/package-lock.json
+      - name: Restore .NET dependencies
+        run: dotnet restore CriminalMinds.slnx
+      - name: Install client dependencies
+        working-directory: src/CriminalMinds.Client
+        run: npm ci
+      - name: Verify formatting and linting
+        run: dotnet msbuild build/format.proj -t:FormatCheck
   backend:
     name: Backend build and tests
     runs-on: ubuntu-latest
