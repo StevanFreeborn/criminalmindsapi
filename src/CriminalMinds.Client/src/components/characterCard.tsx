@@ -12,8 +12,16 @@ export default function CharacterCard({ character }: CharacterCardProps) {
     : '/favicon.svg';
 
   return (
-    <Card style={{ width: '22rem' }} className="p-1 m-3">
-      <Card.Img variant="top" src={image} width="100%" alt={character.fullName} />
+    <Card
+      style={{ width: '22rem' }}
+      className='p-1 m-3'
+    >
+      <Card.Img
+        variant='top'
+        src={image}
+        width='100%'
+        alt={character.fullName}
+      />
 
       <Card.Body>
         <Card.Title>{character.fullName}</Card.Title>
@@ -21,12 +29,12 @@ export default function CharacterCard({ character }: CharacterCardProps) {
         <Table>
           <tbody>
             <tr>
-              <td className="fw-bold">First Episode:</td>
+              <td className='fw-bold'>First Episode:</td>
               <td>{character.firstEpisode}</td>
             </tr>
 
             <tr>
-              <td className="fw-bold">Last Episode:</td>
+              <td className='fw-bold'>Last Episode:</td>
               <td>{character.lastEpisode}</td>
             </tr>
           </tbody>

@@ -7,12 +7,15 @@ type LoadingErrorProps = {
 
 export default function LoadingError({ message, handleClick }: LoadingErrorProps) {
   return (
-    <Container className="my-auto">
+    <Container className='my-auto'>
       <Row>
-        <Col className="text-center">
+        <Col className='text-center'>
           <p>{message}</p>
 
-          <Button className="btn-cta" onClick={handleClick}>
+          <Button
+            className='btn-cta'
+            onClick={handleClick}
+          >
             Try again
           </Button>
         </Col>

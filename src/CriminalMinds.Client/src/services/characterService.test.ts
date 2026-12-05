@@ -12,7 +12,7 @@ describe('characterService', () => {
     const characters = [createCharacter()];
     const fetchMock = vi.fn().mockResolvedValue({
       ok: true,
-      json: async () => characters,
+      json: () => Promise.resolve(characters),
     });
 
     vi.stubGlobal('fetch', fetchMock);

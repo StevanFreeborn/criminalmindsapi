@@ -8,9 +8,9 @@ type AboutSectionProps = {
 
 export default function AboutSection({ section }: AboutSectionProps) {
   return (
-    <Row className="my-2">
+    <Row className='my-2'>
       <Col>
-        <h4 className="highlight">{section.header}</h4>
+        <h4 className='highlight'>{section.header}</h4>
 
         <hr />
 

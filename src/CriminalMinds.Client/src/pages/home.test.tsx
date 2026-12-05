@@ -23,13 +23,14 @@ describe('Home', () => {
       'fetch',
       vi.fn().mockResolvedValue({
         ok: true,
-        json: async () => [
-          createCharacter(),
-          createCharacter({
-            id: '2c41e41a-2ae8-5fe4-b9f1-7bd0906f8e24',
-            fullName: 'Spencer Reid',
-          }),
-        ],
+        json: () =>
+          Promise.resolve([
+            createCharacter(),
+            createCharacter({
+              id: '2c41e41a-2ae8-5fe4-b9f1-7bd0906f8e24',
+              fullName: 'Spencer Reid',
+            }),
+          ]),
       }),
     );
 
@@ -45,7 +46,7 @@ describe('Home', () => {
       .mockResolvedValueOnce({ ok: false, status: 500 })
       .mockResolvedValueOnce({
         ok: true,
-        json: async () => [createCharacter()],
+        json: () => Promise.resolve([createCharacter()]),
       });
 
     vi.stubGlobal('fetch', fetchMock);

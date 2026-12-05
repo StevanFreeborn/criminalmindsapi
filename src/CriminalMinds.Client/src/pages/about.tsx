@@ -8,12 +8,15 @@ export default function About() {
     <Container>
       <Row>
         <Col>
-          <h1 className="text-center py-4">Wheels up...</h1>
+          <h1 className='text-center py-4'>Wheels up...</h1>
         </Col>
       </Row>
 
-      {aboutSections.map((section) => (
-        <AboutSection section={section} key={section.header} />
+      {aboutSections.map(section => (
+        <AboutSection
+          section={section}
+          key={section.header}
+        />
       ))}
     </Container>
   );

@@ -10,7 +10,7 @@ describe('constants', () => {
 
   it('describes the project in the about sections', () => {
     expect(aboutSections).toHaveLength(6);
-    expect(aboutSections.map((section) => section.header)).toEqual([
+    expect(aboutSections.map(section => section.header)).toEqual([
       'Who',
       'What',
       'Why',
@@ -25,8 +25,8 @@ describe('constants', () => {
   });
 
   it('references the current technology stack', () => {
-    const what = aboutSections.find((section) => section.header === 'What');
-    const why = aboutSections.find((section) => section.header === 'Why');
+    const what = aboutSections.find(section => section.header === 'What');
+    const why = aboutSections.find(section => section.header === 'Why');
 
     expect(what?.description).toContain('Scalar');
     expect(why?.description).toContain('SQLite');

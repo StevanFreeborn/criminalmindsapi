@@ -3,10 +3,10 @@ import { Col, Container, Row } from 'react-bootstrap';
 export default function Greeting() {
   return (
     <Container>
-      <Row className="py-4">
+      <Row className='py-4'>
         <Col>
-          <h1 className="text-center mb-3">
-            The <span className="highlight">Criminal</span> Minds API
+          <h1 className='text-center mb-3'>
+            The <span className='highlight'>Criminal</span> Minds API
           </h1>
 
           <p>
@@ -24,9 +24,14 @@ export default function Greeting() {
             headers.
           </p>
 
-          <p className="text-center">
+          <p className='text-center'>
             Checkout the{' '}
-            <a href="/docs" rel="noreferrer" target="_blank" className="highlight">
+            <a
+              href='/docs'
+              rel='noreferrer'
+              target='_blank'
+              className='highlight'
+            >
               documentation
             </a>
             .
