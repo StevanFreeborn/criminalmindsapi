@@ -1,0 +1,16 @@
+import type { ReactNode } from 'react';
+import { Container, Row } from 'react-bootstrap';
+
+interface CardHolderProps {
+  children: ReactNode;
+}
+
+export default function CardHolder({ children }: CardHolderProps) {
+  return (
+    <Container fluid className="bg-dark">
+      <Row className="d-flex flex-row justify-content-center align-items-center py-3">
+        {children}
+      </Row>
+    </Container>
+  );
+}
