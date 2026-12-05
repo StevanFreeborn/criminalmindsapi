@@ -134,7 +134,8 @@ npm run format:check
 ## Container
 
 The image is produced by the .NET SDK using the chiseled ASP.NET runtime image and runs as the
-non-root `app` user on port 8080. Build the client first, then publish the container:
+non-root `app` user on port 8080. The deploy workflow publishes a multi-arch manifest for
+`linux-x64` and `linux-arm64`. Build the client first, then publish the container locally:
 
 ```bash
 cd src/CriminalMinds.Client

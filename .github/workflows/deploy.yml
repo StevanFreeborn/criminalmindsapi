@@ -49,11 +49,15 @@ jobs:
         with:
           username: ${{ secrets.DOCKERHUB_USERNAME }}
           password: ${{ secrets.DOCKERHUB_TOKEN }}
-      - name: Publish container image
+      - name: Publish multi-arch container image
+        env:
+          RuntimeIdentifiers: 'linux-x64;linux-arm64'
+          ContainerRuntimeIdentifiers: 'linux-x64;linux-arm64'
         run: |
+          dotnet restore src/CriminalMinds.Api/CriminalMinds.Api.csproj
+
           dotnet publish src/CriminalMinds.Api/CriminalMinds.Api.csproj \
             -c Release \
-            --no-build \
             -t:PublishContainer \
             -p:PublishContainer=true \
             -p:ContainerRegistry=docker.io \
