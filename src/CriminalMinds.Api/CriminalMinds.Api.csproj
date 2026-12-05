@@ -1,0 +1,41 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <EnableSdkContainerSupport>true</EnableSdkContainerSupport>
+    <ContainerBaseImage>mcr.microsoft.com/dotnet/aspnet:11.0-resolute-chiseled</ContainerBaseImage>
+    <ContainerRepository>criminalmindsapi</ContainerRepository>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <PublishTrimmed>false</PublishTrimmed>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <DebugType Condition="'$(PublishContainer)' == 'true'">none</DebugType>
+    <DebugSymbols Condition="'$(PublishContainer)' == 'true'">false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ContainerPort Include="8080" Type="tcp" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+    <PackageReference Include="Scalar.AspNetCore" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Seed/Data/*.json" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="CriminalMinds.Api.Tests" />
+    <InternalsVisibleTo Include="CriminalMinds.E2E.Tests" />
+  </ItemGroup>
+
+  <Target Name="EnsureClientAssetsExist" BeforeTargets="Publish" Condition="'$(PublishContainer)' == 'true' and !Exists('$(MSBuildProjectDirectory)/wwwroot/index.html')">
+    <Error Text="Client assets were not found in wwwroot. Run 'npm run build' in src/CriminalMinds.Client before publishing the container." />
+  </Target>
+
+</Project>
