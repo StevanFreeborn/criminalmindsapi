@@ -2,9 +2,9 @@ import { Card, Table } from 'react-bootstrap';
 
 import type { Character } from '../types';
 
-interface CharacterCardProps {
+type CharacterCardProps = {
   character: Character;
-}
+};
 
 export default function CharacterCard({ character }: CharacterCardProps) {
   const image = character.image

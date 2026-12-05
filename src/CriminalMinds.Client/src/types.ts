@@ -1,4 +1,4 @@
-export interface Character {
+export type Character = {
   id: string;
   fullName: string;
   firstName: string | null;
@@ -11,9 +11,9 @@ export interface Character {
   lastEpisode: string | null;
   image: string | null;
   bio: string | null;
-}
+};
 
-export interface AboutSectionContent {
+export type AboutSectionContent = {
   header: string;
   description: string;
-}
+};

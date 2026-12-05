@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react';
 import { Container, Row } from 'react-bootstrap';
 
-interface CardHolderProps {
+type CardHolderProps = {
   children: ReactNode;
-}
+};
 
 export default function CardHolder({ children }: CardHolderProps) {
   return (
