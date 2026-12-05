@@ -14,6 +14,15 @@
   color: #912718;
 }
 
+.character-card-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center top;
+}
+
 .btn-cta,
 .btn-cta:hover,
 .btn-cta:focus,

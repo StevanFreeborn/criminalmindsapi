@@ -13,13 +13,15 @@ export default function CharacterCard({ character }: CharacterCardProps) {
 
   return (
     <Card
-      style={{ width: '22rem' }}
+      style={{ width: '100%', maxWidth: '22rem' }}
       className='p-1 m-3'
     >
       <Card.Img
         variant='top'
         src={image}
-        width='100%'
+        className='character-card-image'
+        loading='lazy'
+        decoding='async'
         alt={character.fullName}
       />
 
