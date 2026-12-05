@@ -31,7 +31,9 @@ jobs:
         working-directory: src/CriminalMinds.Client
         run: npm ci
       - name: Verify formatting and linting
-        run: dotnet msbuild build/format.proj -t:FormatCheck
+        run: |
+          dotnet format CriminalMinds.slnx --no-restore
+          git diff --exit-code
   backend:
     name: Backend build and tests
     runs-on: ubuntu-latest
