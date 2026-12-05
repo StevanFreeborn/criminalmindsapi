@@ -9,10 +9,13 @@ describe('CharacterCard', () => {
     render(<CharacterCard character={createCharacter()} />);
 
     expect(screen.getByText('Jason Gideon')).toBeInTheDocument();
-    expect(screen.getByRole('img', { name: 'Jason Gideon' })).toHaveAttribute(
-      'src',
-      '/characters/jason-gideon.png',
-    );
+
+    const image = screen.getByRole('img', { name: 'Jason Gideon' });
+
+    expect(image).toHaveAttribute('src', '/characters/jason-gideon.png');
+    expect(image).toHaveClass('character-card-image');
+    expect(image).toHaveAttribute('loading', 'lazy');
+    expect(image).toHaveAttribute('decoding', 'async');
     expect(screen.getByText('Extreme Aggressor')).toBeInTheDocument();
     expect(screen.getByText('In Name and Blood')).toBeInTheDocument();
   });
