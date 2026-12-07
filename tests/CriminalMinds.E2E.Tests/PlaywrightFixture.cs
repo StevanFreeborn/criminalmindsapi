@@ -25,12 +25,13 @@ public sealed class PlaywrightFixture : IAsyncLifetime
       .WithWebHostBuilder(builder =>
       {
         builder.UseEnvironment("Testing");
+        builder.UseUrls("http://127.0.0.1:0");
         builder.UseSetting("Database:Path", _databasePath);
         builder.UseSetting("RateLimiting:PermitLimit", "1000000");
         builder.UseSetting("RateLimiting:WindowSeconds", "86400");
       });
 
-    _factory.UseKestrel(0);
+    _factory.UseKestrel();
     _factory.StartServer();
 
     BaseUri = _factory.ClientOptions.BaseAddress;

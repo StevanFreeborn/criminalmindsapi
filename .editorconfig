@@ -106,6 +106,7 @@ dotnet_diagnostic.CA1307.severity = none
 dotnet_diagnostic.CA1862.severity = none
 dotnet_diagnostic.CA2000.severity = none
 dotnet_diagnostic.CA1054.severity = none
+dotnet_diagnostic.CA1056.severity = none
 
 #### Generated code ####
 [**/Migrations/*.cs]

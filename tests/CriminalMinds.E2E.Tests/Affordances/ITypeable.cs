@@ -1,0 +1,3 @@
+namespace CriminalMinds.E2E.Tests.Affordances;
+
+public interface ITypeable : IPerceptible;
