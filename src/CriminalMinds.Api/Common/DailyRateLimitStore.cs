@@ -9,7 +9,7 @@ internal sealed class DailyRateLimitStore
   {
     lock (_gate)
     {
-      if (!_windows.TryGetValue(key, out var currentWindow) || now >= currentWindow.ResetAt)
+      if (_windows.TryGetValue(key, out var currentWindow) is false || now >= currentWindow.ResetAt)
       {
         currentWindow = new Window(now + window);
         _windows[key] = currentWindow;

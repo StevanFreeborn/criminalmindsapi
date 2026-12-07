@@ -34,7 +34,7 @@ builder.Services.AddDbContext<AppDbContext>((serviceProvider, options) =>
 
   var directory = Path.GetDirectoryName(databasePath);
 
-  if (!string.IsNullOrEmpty(directory))
+  if (string.IsNullOrEmpty(directory) is false)
   {
     Directory.CreateDirectory(directory);
   }
@@ -79,7 +79,7 @@ api.MapSeasonEndpoints();
 api
   .Map(
     "/{**path}",
-    () => TypedResults.Problem(
+    (string path) => TypedResults.Problem(
       detail: "The requested API endpoint was not found.",
       statusCode: StatusCodes.Status404NotFound,
       title: "Not Found"
@@ -131,7 +131,3 @@ static async Task InitializeDatabaseAsync(IServiceProvider services, bool reseed
 }
 
 internal sealed record HealthResponse(string Status);
-
-public partial class Program
-{
-}

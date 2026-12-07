@@ -11,7 +11,7 @@ internal sealed class ApiVersionFilter : IEndpointFilter
 
     context.HttpContext.Response.Headers["api-supported-versions"] = SupportedVersion;
 
-    if (!string.IsNullOrWhiteSpace(requestedVersion) && requestedVersion is not ("1" or "1.0"))
+    if (string.IsNullOrWhiteSpace(requestedVersion) is false && requestedVersion is not ("1" or "1.0"))
     {
       return TypedResults.ValidationProblem(
         new Dictionary<string, string[]>

@@ -22,18 +22,16 @@ internal sealed class GlobalExceptionHandler(
 
     httpContext.Response.StatusCode = StatusCodes.Status500InternalServerError;
 
-    return await problemDetailsService.TryWriteAsync(
-      new ProblemDetailsContext
+    return await problemDetailsService.TryWriteAsync(new ProblemDetailsContext
+    {
+      HttpContext = httpContext,
+      Exception = exception,
+      ProblemDetails =
       {
-        HttpContext = httpContext,
-        Exception = exception,
-        ProblemDetails =
-        {
-          Title = "An unexpected error occurred.",
-          Detail = "An unexpected error occurred while processing the request.",
-          Status = StatusCodes.Status500InternalServerError
-        }
+        Title = "An unexpected error occurred.",
+        Detail = "An unexpected error occurred while processing the request.",
+        Status = StatusCodes.Status500InternalServerError
       }
-    );
+    });
   }
 }

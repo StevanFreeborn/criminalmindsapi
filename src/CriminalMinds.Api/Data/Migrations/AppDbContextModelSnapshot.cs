@@ -15,7 +15,7 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261205154152_InitialCreate";
+    public override string LastMigrationId => "20261206032204_AddQueryIndexes";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -72,6 +72,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasKey("CharacterId", "SeasonNumber");
 
+                b.HasIndex("SeasonNumber", "CharacterId");
+
                 b.ToTable("CharacterSeasons");
             });
 
@@ -111,6 +113,8 @@ partial class AppDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("NumberInSeries")
                     .IsUnique();
+
+                b.HasIndex("Season", "SortOrder");
 
                 b.ToTable("Episodes");
             });

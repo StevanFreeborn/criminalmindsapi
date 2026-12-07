@@ -97,11 +97,13 @@ pwsh tests/CriminalMinds.E2E.Tests/bin/Debug/net11.0/playwright.ps1 install chro
 
 ## Formatting and linting
 
-`dotnet format` formats C# and the client. The API project runs ESLint and Prettier during the
-design-time build that `dotnet format` uses, so one command updates both:
+`dotnet format` formats the C# code. Client formatting and linting are run separately with npm:
 
 ```bash
 dotnet format CriminalMinds.slnx
+cd src/CriminalMinds.Client
+npm run lint:fix
+npm run format
 ```
 
 This expects the .NET solution to be restored and the client dependencies to be installed:
@@ -111,15 +113,16 @@ dotnet restore CriminalMinds.slnx
 cd src/CriminalMinds.Client && npm ci
 ```
 
-CI runs the same command and then fails if the working tree changes:
+CI verifies both sides and fails if the working tree changes:
 
 ```bash
 dotnet format CriminalMinds.slnx
+cd src/CriminalMinds.Client
+npm run format:check
+npm run lint
+cd ../..
 git diff --exit-code
 ```
-
-> `dotnet format --verify-no-changes` only applies to the C# formatter. The client formatter still
-> runs in write mode, so CI uses `git diff --exit-code` to detect any changes.
 
 The client scripts are also available directly:
 
@@ -169,17 +172,17 @@ the HTTP-to-HTTPS redirect.
 The deploy workflow publishes the image to Docker Hub and restarts the container over SSH. Configure
 these repository secrets:
 
-| Secret | Purpose |
-| --- | --- |
-| `DOCKERHUB_USERNAME` | Docker Hub account and image namespace |
-| `DOCKERHUB_TOKEN` | Docker Hub access token |
-| `TS_OAUTH_CLIENT_ID` | Tailscale OAuth client ID |
-| `TS_OAUTH_SECRET` | Tailscale OAuth client secret |
-| `TS_TAGS` | Optional Tailscale tag, defaults to `tag:ci` |
-| `SSH_HOST` | VPS Tailscale hostname, MagicDNS name, or IP address |
-| `SSH_USERNAME` | SSH user |
-| `SSH_PRIVATE_KEY` | SSH private key |
-| `SSH_PORT` | Optional SSH port, defaults to 22 |
+| Secret               | Purpose                                              |
+| -------------------- | ---------------------------------------------------- |
+| `DOCKERHUB_USERNAME` | Docker Hub account and image namespace               |
+| `DOCKERHUB_TOKEN`    | Docker Hub access token                              |
+| `TS_OAUTH_CLIENT_ID` | Tailscale OAuth client ID                            |
+| `TS_OAUTH_SECRET`    | Tailscale OAuth client secret                        |
+| `TS_TAGS`            | Optional Tailscale tag, defaults to `tag:ci`         |
+| `SSH_HOST`           | VPS Tailscale hostname, MagicDNS name, or IP address |
+| `SSH_USERNAME`       | SSH user                                             |
+| `SSH_PRIVATE_KEY`    | SSH private key                                      |
+| `SSH_PORT`           | Optional SSH port, defaults to 22                    |
 
 The deploy workflow joins the tailnet with the Tailscale OAuth client before connecting over SSH.
 The OAuth client must be allowed to advertise the configured tag (default `tag:ci`), and the VPS must

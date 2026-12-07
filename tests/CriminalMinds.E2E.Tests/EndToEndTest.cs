@@ -1,3 +1,5 @@
+using CriminalMinds.E2E.Tests.Abilities.Playwright;
+using CriminalMinds.E2E.Tests.Actors;
 using Microsoft.Playwright;
 
 namespace CriminalMinds.E2E.Tests;
@@ -7,6 +9,8 @@ public abstract class EndToEndTest(PlaywrightFixture fixture) : IClassFixture<Pl
   private IBrowserContext? _context;
 
   protected IPage Page { get; private set; } = null!;
+
+  protected IActor User { get; private set; } = null!;
 
   protected Uri BaseUri => fixture.BaseUri;
 
@@ -18,6 +22,7 @@ public abstract class EndToEndTest(PlaywrightFixture fixture) : IClassFixture<Pl
     });
 
     Page = await _context.NewPageAsync();
+    User = TestUser.WhoCan(BrowseWithPlaywright.Using(Page, BaseUri));
   }
 
   public async ValueTask DisposeAsync()

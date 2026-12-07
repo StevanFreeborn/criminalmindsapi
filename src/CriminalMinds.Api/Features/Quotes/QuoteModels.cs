@@ -1,5 +1,4 @@
 using CriminalMinds.Api.Common;
-using CriminalMinds.Api.Data;
 
 namespace CriminalMinds.Api.Features.Quotes;
 
@@ -46,19 +45,4 @@ internal sealed record QuoteResponse(
   string? Text,
   string? Source,
   string? Narrator
-)
-{
-  public static QuoteResponse From(Quote quote)
-  {
-    ArgumentNullException.ThrowIfNull(quote);
-
-    return new QuoteResponse(
-      quote.Id,
-      quote.Season,
-      quote.Episode,
-      quote.Text,
-      quote.Source,
-      quote.Narrator
-    );
-  }
-}
+);

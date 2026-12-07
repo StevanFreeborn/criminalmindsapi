@@ -2,8 +2,7 @@ using System.Net;
 
 namespace CriminalMinds.Api.Tests;
 
-public sealed class QuoteEndpointsTests(ApiWebApplicationFactory factory)
-  : IClassFixture<ApiWebApplicationFactory>
+public sealed class QuoteEndpointsTests(ApiWebApplicationFactory factory) : IClassFixture<ApiWebApplicationFactory>
 {
   private readonly HttpClient _client = factory.CreateApiClient();
   private readonly CancellationToken _cancellationToken = TestContext.Current.CancellationToken;
@@ -21,7 +20,7 @@ public sealed class QuoteEndpointsTests(ApiWebApplicationFactory factory)
     quotes.Should().NotBeNull();
     quotes.Count.Should().BeGreaterThan(0);
     quotes.Should().OnlyContain(quote => quote.Id != Guid.Empty);
-    quotes.Should().OnlyContain(quote => !string.IsNullOrWhiteSpace(quote.Text));
+    quotes.Should().NotContain(quote => string.IsNullOrWhiteSpace(quote.Text));
   }
 
   [Fact]
@@ -64,6 +63,24 @@ public sealed class QuoteEndpointsTests(ApiWebApplicationFactory factory)
     quotes.Should().NotBeNull();
     quotes.Should().NotBeEmpty();
     quotes!.Should().OnlyContain(quote => quote.Source!.ToLower().Contains("emerson"));
+  }
+
+  [Fact]
+  public async Task GetQuotes_BySeasonNarratorAndSource_ReturnsMatchingQuotes()
+  {
+    var response = await _client.GetAsync(
+      "/api/quotes?season=1&narrator=gideon&source=conrad",
+      _cancellationToken);
+
+    response.StatusCode.Should().Be(HttpStatusCode.OK);
+
+    var quotes = await response.ReadJsonAsync<List<QuoteDto>>(_cancellationToken);
+
+    quotes.Should().NotBeEmpty();
+    quotes!.Should().OnlyContain(quote =>
+      quote.Season == 1 &&
+      quote.Narrator!.ToLower().Contains("gideon") &&
+      quote.Source!.ToLower().Contains("conrad"));
   }
 
   [Fact]

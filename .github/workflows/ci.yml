@@ -27,10 +27,15 @@ jobs:
       - name: Install client dependencies
         working-directory: src/CriminalMinds.Client
         run: npm ci
-      - name: Verify formatting and linting
+      - name: Verify .NET formatting
+        run: dotnet format CriminalMinds.slnx --no-restore
+      - name: Verify client formatting and linting
+        working-directory: src/CriminalMinds.Client
         run: |
-          dotnet format CriminalMinds.slnx --no-restore
-          git diff --exit-code
+          npm run format:check
+          npm run lint
+      - name: Verify no formatting changes
+        run: git diff --exit-code
   backend:
     name: Backend build and tests
     runs-on: ubuntu-latest

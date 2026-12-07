@@ -33,11 +33,10 @@ internal static class SeasonEndpoints
     var seasons = await db.Seasons
       .AsNoTracking()
       .OrderBy(static season => season.SeasonNumber)
+      .Project()
       .ToListAsync(cancellationToken);
 
-    return TypedResults.Ok<IReadOnlyList<SeasonResponse>>(
-      seasons.Select(SeasonResponse.From).ToList()
-    );
+    return TypedResults.Ok<IReadOnlyList<SeasonResponse>>(seasons);
   }
 
   private static async Task<IResult> GetSeasonByNumberAsync(
@@ -48,10 +47,12 @@ internal static class SeasonEndpoints
   {
     var season = await db.Seasons
       .AsNoTracking()
-      .SingleOrDefaultAsync(season => season.SeasonNumber == number, cancellationToken);
+      .Where(season => season.SeasonNumber == number)
+      .Project()
+      .SingleOrDefaultAsync(cancellationToken);
 
     return season is null
       ? TypedResults.Problem(detail: $"Could not find season {number}", statusCode: StatusCodes.Status404NotFound)
-      : TypedResults.Ok(SeasonResponse.From(season));
+      : TypedResults.Ok(season);
   }
 }

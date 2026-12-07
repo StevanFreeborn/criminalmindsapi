@@ -17,8 +17,7 @@ public class ApiWebApplicationFactory : WebApplicationFactory<Program>
 
   private readonly int _permitLimit;
 
-  public ApiWebApplicationFactory()
-    : this(1_000_000)
+  public ApiWebApplicationFactory() : this(1_000_000)
   {
   }
 
@@ -53,7 +52,7 @@ public class ApiWebApplicationFactory : WebApplicationFactory<Program>
   {
     base.Dispose(disposing);
 
-    if (!disposing)
+    if (disposing is false)
     {
       return;
     }
@@ -79,5 +78,4 @@ public class ApiWebApplicationFactory : WebApplicationFactory<Program>
   }
 }
 
-public sealed class RateLimitedApiWebApplicationFactory()
-  : ApiWebApplicationFactory(permitLimit: 1);
+public sealed class RateLimitedApiWebApplicationFactory() : ApiWebApplicationFactory(permitLimit: 1);

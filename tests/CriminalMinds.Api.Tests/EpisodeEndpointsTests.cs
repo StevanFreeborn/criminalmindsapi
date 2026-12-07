@@ -2,8 +2,7 @@ using System.Net;
 
 namespace CriminalMinds.Api.Tests;
 
-public sealed class EpisodeEndpointsTests(ApiWebApplicationFactory factory)
-  : IClassFixture<ApiWebApplicationFactory>
+public sealed class EpisodeEndpointsTests(ApiWebApplicationFactory factory) : IClassFixture<ApiWebApplicationFactory>
 {
   private readonly HttpClient _client = factory.CreateApiClient();
   private readonly CancellationToken _cancellationToken = TestContext.Current.CancellationToken;
@@ -114,6 +113,21 @@ public sealed class EpisodeEndpointsTests(ApiWebApplicationFactory factory)
   }
 
   [Fact]
+  public async Task GetEpisodes_BySeasonWriterAndDirector_ReturnsMatchingEpisode()
+  {
+    var response = await _client.GetAsync(
+      "/api/episodes?season=1&writtenBy=jeff&directedBy=shepard",
+      _cancellationToken);
+
+    response.StatusCode.Should().Be(HttpStatusCode.OK);
+
+    var episodes = await response.ReadJsonAsync<List<EpisodeDto>>(_cancellationToken);
+
+    episodes.Should().ContainSingle();
+    episodes![0].Title.Should().Be("Extreme Aggressor");
+  }
+
+  [Fact]
   public async Task GetEpisodes_ByViewerRange_ReturnsEpisodesWithinRange()
   {
     var response = await _client.GetAsync(
@@ -189,7 +203,8 @@ public sealed class EpisodeEndpointsTests(ApiWebApplicationFactory factory)
   {
     var response = await _client.GetAsync(
       "/api/episodes?season=&title=&writtenBy=&startDate=",
-      _cancellationToken);
+      _cancellationToken
+    );
 
     response.StatusCode.Should().Be(HttpStatusCode.OK);
 

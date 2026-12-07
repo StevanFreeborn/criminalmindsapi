@@ -34,48 +34,19 @@ internal static class CharacterEndpoints
     CancellationToken cancellationToken
   )
   {
-    if (!filter.TryCreate(out var query, out var errors))
+    if (filter.TryCreate(out var query, out var errors) is false)
     {
       return TypedResults.ValidationProblem(errors, detail: "Invalid request");
     }
 
-    var characters = db.Characters
+    var results = await db.Characters
       .AsNoTracking()
-      .Include(static character => character.Seasons)
-      .AsQueryable();
-
-    if (!string.IsNullOrWhiteSpace(query.Name))
-    {
-      var name = query.Name.Trim().ToLower();
-
-      characters = characters.Where(
-        character => (character.FirstName + " " + character.LastName).ToLower().Contains(name)
-      );
-    }
-
-    if (!string.IsNullOrWhiteSpace(query.ActorName))
-    {
-      var actorName = query.ActorName.Trim().ToLower();
-
-      characters = characters.Where(
-        character => (character.ActorFirstName + " " + character.ActorLastName).ToLower().Contains(actorName)
-      );
-    }
-
-    if (query.Season is not null)
-    {
-      characters = characters.Where(
-        character => character.Seasons.Any(season => season.SeasonNumber == query.Season)
-      );
-    }
-
-    var results = await characters
+      .ApplyFilters(db.CharacterSeasons, query)
       .OrderBy(static character => character.SortOrder)
+      .Project()
       .ToListAsync(cancellationToken);
 
-    return TypedResults.Ok<IReadOnlyList<CharacterResponse>>(
-      results.Select(CharacterResponse.From).ToList()
-    );
+    return TypedResults.Ok<IReadOnlyList<CharacterResponse>>(results);
   }
 
   private static async Task<IResult> GetCharacterByIdAsync(
@@ -84,7 +55,7 @@ internal static class CharacterEndpoints
     CancellationToken cancellationToken
   )
   {
-    if (!Guid.TryParse(id, out var characterId))
+    if (Guid.TryParse(id, out var characterId) is false)
     {
       return TypedResults.ValidationProblem(
         new Dictionary<string, string[]>
@@ -97,11 +68,12 @@ internal static class CharacterEndpoints
 
     var character = await db.Characters
       .AsNoTracking()
-      .Include(static character => character.Seasons)
-      .SingleOrDefaultAsync(character => character.Id == characterId, cancellationToken);
+      .Where(character => character.Id == characterId)
+      .Project()
+      .SingleOrDefaultAsync(cancellationToken);
 
     return character is null
       ? TypedResults.Problem(detail: $"Could not find character {id}", statusCode: StatusCodes.Status404NotFound)
-      : TypedResults.Ok(CharacterResponse.From(character));
+      : TypedResults.Ok(character);
   }
 }

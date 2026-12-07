@@ -40,12 +40,4 @@
     <Error Text="Client assets were not found in wwwroot. Run 'npm run build' in src/CriminalMinds.Client before publishing the container." />
   </Target>
 
-  <Target Name="FormatClient"
-          BeforeTargets="CoreCompile"
-          Condition="'$(DesignTimeBuild)' == 'true' and '$(SkipCompilerExecution)' == 'true' and '$(BuildingInsideVisualStudio)' != 'true'">
-    <Message Text="Formatting and linting the client..." Importance="high" />
-    <Exec Command="npm run lint:fix" WorkingDirectory="$(MSBuildProjectDirectory)/../CriminalMinds.Client" />
-    <Exec Command="npm run format" WorkingDirectory="$(MSBuildProjectDirectory)/../CriminalMinds.Client" />
-  </Target>
-
 </Project>
