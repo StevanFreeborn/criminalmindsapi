@@ -2,8 +2,7 @@ using System.Net;
 
 namespace CriminalMinds.Api.Tests;
 
-public sealed class SeasonEndpointsTests(ApiWebApplicationFactory factory)
-  : IClassFixture<ApiWebApplicationFactory>
+public sealed class SeasonEndpointsTests(ApiWebApplicationFactory factory) : IClassFixture<ApiWebApplicationFactory>
 {
   private readonly HttpClient _client = factory.CreateApiClient();
   private readonly CancellationToken _cancellationToken = TestContext.Current.CancellationToken;

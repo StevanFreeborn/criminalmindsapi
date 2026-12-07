@@ -20,7 +20,7 @@ internal sealed class DailyRateLimitMiddleware(
   {
     var currentOptions = options.CurrentValue;
 
-    if (!currentOptions.Enabled || !context.Request.Path.StartsWithSegments("/api"))
+    if (currentOptions.Enabled is false || context.Request.Path.StartsWithSegments("/api") is false)
     {
       await next(context);
       return;
@@ -38,7 +38,7 @@ internal sealed class DailyRateLimitMiddleware(
     context.Response.Headers[RemainingHeader] = result.Remaining.ToString(CultureInfo.InvariantCulture);
     context.Response.Headers[ResetHeader] = Math.Ceiling(result.RetryAfter.TotalSeconds).ToString(CultureInfo.InvariantCulture);
 
-    if (!result.IsAllowed)
+    if (result.IsAllowed is false)
     {
       context.Response.StatusCode = StatusCodes.Status429TooManyRequests;
       context.Response.Headers.RetryAfter = Math.Ceiling(result.RetryAfter.TotalSeconds).ToString(CultureInfo.InvariantCulture);
