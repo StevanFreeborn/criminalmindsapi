@@ -35,6 +35,13 @@ export default function NavBar() {
             </NavLink>
 
             <NavLink
+              to='/seasons'
+              className='nav-link link-dark'
+            >
+              Seasons
+            </NavLink>
+
+            <NavLink
               to='/about'
               className='nav-link link-dark'
             >
