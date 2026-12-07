@@ -34,6 +34,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
       entity.HasKey(static episode => episode.Id);
       entity.Property(static episode => episode.Id).ValueGeneratedNever();
       entity.HasIndex(static episode => episode.NumberInSeries).IsUnique();
+      entity.HasIndex(static episode => new { episode.Season, episode.SortOrder });
       entity
         .HasMany(static episode => episode.Writers)
         .WithOne(static writer => writer.Episode)
@@ -73,6 +74,7 @@ public sealed class AppDbContext(DbContextOptions<AppDbContext> options) : DbCon
     {
       entity.ToTable("CharacterSeasons");
       entity.HasKey(static season => new { season.CharacterId, season.SeasonNumber });
+      entity.HasIndex(static season => new { season.SeasonNumber, season.CharacterId });
     });
   }
 }

@@ -2,8 +2,7 @@ using System.Net;
 
 namespace CriminalMinds.Api.Tests;
 
-public sealed class CharacterEndpointsTests(ApiWebApplicationFactory factory)
-  : IClassFixture<ApiWebApplicationFactory>
+public sealed class CharacterEndpointsTests(ApiWebApplicationFactory factory) : IClassFixture<ApiWebApplicationFactory>
 {
   private readonly HttpClient _client = factory.CreateApiClient();
   private readonly CancellationToken _cancellationToken = TestContext.Current.CancellationToken;
@@ -23,7 +22,7 @@ public sealed class CharacterEndpointsTests(ApiWebApplicationFactory factory)
     characters.Count.Should().BeGreaterThan(0);
     characters[0].FullName.Should().Be("Jason Gideon");
     characters.Should().OnlyContain(character => character.Id != Guid.Empty);
-    characters.Should().OnlyContain(character => !string.IsNullOrWhiteSpace(character.FullName));
+    characters.Should().NotContain(character => string.IsNullOrWhiteSpace(character.FullName));
   }
 
   [Fact]
@@ -53,6 +52,19 @@ public sealed class CharacterEndpointsTests(ApiWebApplicationFactory factory)
     characters.Should().NotBeNull();
     characters.Count.Should().BeGreaterThan(0);
     characters.Should().OnlyContain(character => character.FullName.ToLower().Contains("jason"));
+  }
+
+  [Fact]
+  public async Task GetCharacters_ByNameAndSeason_ReturnsMatchingCharacters()
+  {
+    var response = await _client.GetAsync("/api/characters?name=jason&season=1", _cancellationToken);
+
+    response.StatusCode.Should().Be(HttpStatusCode.OK);
+
+    var characters = await response.ReadJsonAsync<List<CharacterDto>>(_cancellationToken);
+
+    characters.Should().ContainSingle();
+    characters![0].FullName.Should().Be("Jason Gideon");
   }
 
   [Fact]

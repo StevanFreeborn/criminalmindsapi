@@ -1,5 +1,4 @@
 using CriminalMinds.Api.Common;
-using CriminalMinds.Api.Data;
 
 namespace CriminalMinds.Api.Features.Episodes;
 
@@ -66,26 +65,4 @@ internal sealed record EpisodeResponse(
   string[] WrittenBy,
   DateTime? AirDate,
   double? UsViewersInMillions
-)
-{
-  public static EpisodeResponse From(Episode episode)
-  {
-    ArgumentNullException.ThrowIfNull(episode);
-
-    return new EpisodeResponse(
-      episode.Id,
-      episode.Season,
-      episode.NumberInSeries,
-      episode.NumberInSeason,
-      episode.Title,
-      episode.Summary,
-      episode.DirectedBy,
-      episode.Writers
-        .OrderBy(static writer => writer.Order)
-        .Select(static writer => writer.Name)
-        .ToArray(),
-      episode.AirDate?.ToDateTime(TimeOnly.MinValue),
-      episode.UsViewersInMillions
-    );
-  }
-}
+);
