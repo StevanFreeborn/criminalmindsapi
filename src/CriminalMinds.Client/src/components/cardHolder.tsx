@@ -11,7 +11,7 @@ export default function CardHolder({ children }: CardHolderProps) {
       fluid
       className='bg-dark'
     >
-      <Row className='d-flex flex-row justify-content-center align-items-center py-3'>
+      <Row className='d-flex flex-row justify-content-center align-items-center pt-5 pb-3'>
         {children}
       </Row>
     </Container>
